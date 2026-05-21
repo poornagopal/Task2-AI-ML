@@ -1,0 +1,10 @@
+import pandas as pd
+df = pd.read_csv("student_scores.csv")
+print("First 5 Rows:")
+print(df.head())
+print("\nData Types:")
+print(df.dtypes)
+print("\nMissing Values:")
+print(df.isnull().sum())
+print("\nStudents with Attendance Below 70%:")
+print(df[df['attendance'] < 70])

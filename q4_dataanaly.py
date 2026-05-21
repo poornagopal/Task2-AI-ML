@@ -1,0 +1,23 @@
+import pandas as pd
+df = pd.read_csv("student_scores.csv")
+df['average_score'] = (
+    df['math_score'] +
+    df['science_score']
+) / 2
+top5 = df.sort_values(
+    by='average_score',
+    ascending=False
+).head(5)
+print("Top 5 Students:")
+print(top5)
+correlation = df['attendance'].corr(
+    df['average_score']
+)
+print("\nCorrelation:")
+print(correlation)
+grouped = df.groupby('gender')[
+    ['math_score', 'science_score', 'average_score']
+].mean()
+
+print("\nAverage Marks by Gender:")
+print(grouped)
